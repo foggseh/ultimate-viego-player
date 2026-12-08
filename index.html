@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>the ultimate viego player</title>
+<meta name="description" content="foggs. The Ruined King. Your jungler. Lock in or dodge, your call.">
+<meta property="og:title" content="the ultimate viego player">
+<meta property="og:description" content="foggs. 58% win rate. 4 pentas. Zero humility. Your jungler has arrived.">
+<meta property="og:image" content="https://foggseh.github.io/ultimate-viego-player/img/og.jpg">
+<meta property="og:url" content="https://foggseh.github.io/ultimate-viego-player/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05090a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cinzel:wght@600;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- ============ GATE: match found ============ -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate__ring">
+    <svg class="gate__timer" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="92" class="gate__timer-track"/>
+      <circle cx="100" cy="100" r="92" class="gate__timer-fill" id="gate-timer"/>
+    </svg>
+    <div class="gate__inner">
+      <p class="gate__eyebrow">Ranked Solo/Duo</p>
+      <h1 class="gate__title" id="gate-title">MATCH FOUND</h1>
+      <p class="gate__sub" id="gate-sub">Your jungler: <b>foggs</b> (Viego)<br>Rest of the team: 4 passengers</p>
+      <button class="btn btn--accept" id="accept">ACCEPT</button>
+      <button class="btn btn--decline runaway" id="decline">Decline</button>
+    </div>
+  </div>
+  <p class="gate__hint">🔊 has sound · you can mute it later</p>
+</div>
+
+<canvas id="embers" class="embers" aria-hidden="true"></canvas>
+<div class="mist" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<button class="mute" id="mute" aria-pressed="false" aria-label="Mute sound">🔊</button>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero__bg" style="background-image:url(img/splash-0.jpg)"></div>
+  <div class="hero__shade"></div>
+  <div class="hero__content">
+    <p class="hero__kicker">Silver 1 on paper · Challenger in my heart</p>
+    <h2 class="hero__title" id="hero-title" aria-label="The Ultimate Viego Player">THE ULTIMATE VIEGO PLAYER</h2>
+    <div class="hero__name-wrap">
+      <span class="crown" aria-hidden="true">👑</span>
+      <p class="hero__name glitch" data-text="foggs">foggs</p>
+    </div>
+    <p class="hero__tagline">He possesses your enemies. He possesses your LP.<br>He possesses <em>zero</em> humility.</p>
+  </div>
+  <a href="#prophecy" class="scroll-cue" aria-label="Scroll down"><span>scroll to witness greatness</span><i></i></a>
+</header>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-label="Breaking news">
+  <div class="ticker__label">BREAKING</div>
+  <div class="ticker__track">
+    <div class="ticker__items">
+      <span>Enemy jungler reports foggs for "being too good"</span>
+      <span>Local Viego main has not ganked top since 2024: "top is a state of mind"</span>
+      <span>58% win rate confirmed by science</span>
+      <span>4 PENTAKILLS. FOUR.</span>
+      <span>Scientists baffled: man clears jungle, also clears your mid laner</span>
+      <span>Teammates' contribution to the win: existing (sometimes)</span>
+      <span>Riot reportedly "concerned" (source: trust me)</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CHAPTER I: PROPHECY ============ -->
+<section class="chapter" id="prophecy">
+  <div class="chapter__head reveal">
+    <span class="chapter__num">Chapter I</span>
+    <h3 class="chapter__title">The Prophecy</h3>
+  </div>
+  <div class="prophecy">
+    <figure class="prophecy__img reveal tilt">
+      <img src="img/throne.jpg" alt="Viego lounging on a throne like he owns the place" loading="lazy">
+    </figure>
+    <div class="prophecy__text reveal">
+      <p class="lead">Long ago, in the Shadow Isles, a king lost his queen and went completely insane.</p>
+      <p>Centuries later, a guy named <b class="hl">foggs</b> lost his promos and did the exact same thing.</p>
+      <p>One of them is a tragic figure of Runeterran lore. The other one is <b class="hl">your jungler</b>. Say thank you.</p>
+      <blockquote class="scroll">
+        "And lo, there shall come one who clears raptors at 3:15 and still somehow ganks bot at 3:20. His name shall be foggs, and his ego shall be <span class="meme">M A S S I V E</span>."
+        <cite>— Ancient prophecy (I wrote it last Tuesday)</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER II: RECEIPTS ============ -->
+<section class="chapter" id="receipts">
+  <div class="chapter__head reveal">
+    <span class="chapter__num">Chapter II</span>
+    <h3 class="chapter__title">The Receipts</h3>
+    <p class="chapter__sub">Numbers don't lie. foggs does, but numbers don't.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat reveal"><b class="count" data-to="58" data-suffix="%">0</b><span>Viego win rate</span><small>vs 50% on everything else. Literally better when he's someone else.</small></div>
+    <div class="stat reveal"><b class="count" data-to="4">0</b><span>Pentakills</span><small>Four families dismantled.</small></div>
+    <div class="stat reveal"><b class="count" data-to="12">0</b><span>Quadrakills</span><small>…and 12 times a support stole the penta.</small></div>
+    <div class="stat reveal"><b class="count" data-to="232">0</b><span>Double kills</span><small>Buy one soul, get one free.</small></div>
+    <div class="stat reveal"><b class="count" data-to="169" data-suffix="k">0</b><span>Mastery points</span><small>≈ 169,000 souls harvested.</small></div>
+    <div class="stat reveal"><b class="count" data-to="2.88" data-dec="2">0</b><span>KDA</span><small>Deaths are just tactical respawns.</small></div>
+  </div>
+
+  <div class="exhibit exhibit--wide reveal">
+    <div class="exhibit__tag">Exhibit A</div>
+    <img src="img/stats-2.png" alt="Champion stats table: all champions 50% win rate, Viego 58% win rate with 12 quadra and 4 penta kills" loading="lazy">
+    <p class="exhibit__cap">All champions: <b>50%</b>. Viego: <b class="hl">58%</b>. The man is statistically worse at being himself.</p>
+  </div>
+
+  <div class="exhibits-row">
+    <div class="exhibit exhibit--card reveal">
+      <div class="exhibit__tag">Exhibit B</div>
+      <img src="img/stats-3.png" alt="Viego card: 113 games, 59.3% win rate, 2.9 KDA, 5.8 CS per minute, 169k mastery" loading="lazy">
+      <p class="exhibit__cap">113 games. <b class="hl">59.3%</b>. This card is legally classified as a weapon.</p>
+    </div>
+    <div class="exhibit exhibit--tall reveal">
+      <div class="exhibit__tag">Exhibit C</div>
+      <div class="exhibit__scroll">
+        <div class="annot">
+          <img src="img/stats-1.png" alt="Recent ranked match history as Viego: quadra kills, MVPs, triple kill, mostly victories, plus two Kai'Sa jungle wins" loading="lazy">
+          <svg class="annot__arrow" viewBox="0 0 496 792" aria-hidden="true">
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffe14d" stroke="#000" stroke-width="1"/></marker></defs>
+            <path class="annot__line" pathLength="1" d="M186 386C166 372 150 356 128 349" marker-end="url(#ah)"/>
+            <path class="annot__line" pathLength="1" d="M186 400C166 412 150 421 128 423" marker-end="url(#ah)"/>
+          </svg>
+          <span class="annot__label">he can also play kaisa jungle</span>
+        </div>
+      </div>
+      <p class="exhibit__cap">Blue = foggs. Red = the team's fault. Blurred names = witness protection program.<br><span class="sticker">22/5/5 + QUADRA = casual Tuesday</span></p>
+    </div>
+  </div>
+
+  <div class="exhibit exhibit--wide reveal">
+    <div class="exhibit__tag">Exhibit D</div>
+    <img src="img/stats-6.png" alt="Percentile table: turret plates and penta kills are the highest on the site, quadra kills highest 1st" loading="lazy">
+    <p class="exhibit__cap">Turret plates: <b class="hl">iTero's HIGHEST</b>. Pentas: <b class="hl">iTero's HIGHEST</b>. The website ran out of words. So did the enemy team.</p>
+  </div>
+</section>
+
+<!-- ============ CHAPTER III: DESTROY ============ -->
+<section class="chapter" id="destroy">
+  <div class="chapter__head reveal">
+    <span class="chapter__num">Chapter III</span>
+    <h3 class="chapter__title">What is he destroying?</h3>
+    <p class="chapter__sub">Towers, monsters or players? The answer will not shock you.</p>
+  </div>
+  <div class="destroy reveal">
+    <div class="destroy__chart">
+      <img src="img/stats-5.png" alt="Triangle chart: towers low, monsters low, players maxed out" loading="lazy">
+      <span class="note note--towers">Towers: <i>when he feels like it</i></span>
+      <span class="note note--monsters">Monsters: <i>dragons are snacks</i></span>
+      <span class="note note--players">PLAYERS: <b>MAXED OUT</b> 💀</span>
+    </div>
+    <div class="destroy__text">
+      <p class="lead">The chart is a triangle. The strategy is a straight line: <b class="hl">to your face.</b></p>
+      <p>Objectives are temporary. Grey screens are forever. Every point on that chart that isn't "Players" is a cry for help from someone who isn't foggs.</p>
+      <p class="small">Also destroyed: your hopes, your dreams, and the enemy Lee Sin's will to queue.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER IV: THE BAG ============ -->
+<section class="chapter bag" id="bag">
+  <canvas class="bag__rain" id="rain" aria-hidden="true"></canvas>
+  <div class="chapter__head reveal">
+    <span class="chapter__num">Chapter IV</span>
+    <h3 class="chapter__title bag__title"><span>GOLD DIFF</span> <span>IS A</span> <span>LIFESTYLE</span></h3>
+  </div>
+  <div class="bag__grid">
+    <figure class="bag__pic reveal">
+      <img src="img/cash.jpg" alt="Viego at a pool party flexing a fan of hundred dollar bills" loading="lazy">
+      <div class="shades" aria-hidden="true">
+        <svg viewBox="0 0 24 6" shape-rendering="crispEdges"><path d="M0 0h24v1H0zM2 1h8v1H2zM14 1h8v1h-8zM2 2h8v1H2zM14 2h8v1h-8zM3 3h6v1H3zM15 3h6v1h-6zM4 4h4v1H4zM16 4h4v1h-4zM10 1h4v1h-4z" fill="#000"/><path d="M3 1h1v1H3zM4 2h1v1H4zM15 1h1v1h-1zM16 2h1v1h-1z" fill="#fff"/></svg>
+      </div>
+      <figcaption class="dealwithit">DEAL WITH IT</figcaption>
+    </figure>
+    <div class="bag__text reveal">
+      <p class="bag__big"><span class="count" data-to="14759" data-prefix="">0</span> <small>gold / game</small></p>
+      <p>Viego doesn't farm. Viego <b>invests</b>. That's <b class="gold">496.5 gold per minute</b>. Somewhere, a Senna is crying over 2 CS.</p>
+      <div class="exhibit exhibit--gold">
+        <div class="exhibit__tag">Exhibit $</div>
+        <img src="img/stats-4.png" alt="Wallet size over time chart: 3rd at 0-7 min, 11th at 7-14 min, 2nd at 14-21 min, 2nd at 21+ min" loading="lazy">
+        <p class="exhibit__cap">2nd richest in the lobby at 14–21 min. 2nd at 21+. 3rd at 0–7.<br>7–14 min (11th)? We don't talk about that. He was buying the pool.</p>
+      </div>
+      <button class="btn btn--rain" id="make-rain">MAKE IT RAIN 💸</button>
+      <p class="rain-count" aria-live="polite">Money rained: <b id="rain-total">$0</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER V: CARRY CERTIFICATE ============ -->
+<section class="chapter" id="carry">
+  <div class="chapter__head reveal">
+    <span class="chapter__num">Chapter V</span>
+    <h3 class="chapter__title">The Carry Certificate</h3>
+  </div>
+  <div class="cert reveal">
+    <div class="cert__seal">
+      <img src="img/wheelchair.png" alt="League of Legends logo shaped like a wheelchair" loading="lazy">
+    </div>
+    <div class="cert__body">
+      <p class="cert__eyebrow">Officially presented to</p>
+      <p class="cert__to">Every teammate foggs has ever had</p>
+      <p>For outstanding achievement in the field of <b>being carried</b>. You didn't climb. You were <b class="hl">transported</b>.</p>
+      <p class="cert__fine">Seatbelts not included. Neither is vision control. Please keep your hands inside the vehicle and off the Baron.</p>
+      <div class="cert__sign"><span class="sig">foggs</span><span>Driver, CEO, Ruined King</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER VI: REVIEWS ============ -->
+<section class="chapter" id="reviews">
+  <div class="chapter__head reveal">
+    <span class="chapter__num">Chapter VI</span>
+    <h3 class="chapter__title">What They're Saying</h3>
+    <p class="chapter__sub">Totally real quotes from totally real people.</p>
+  </div>
+  <div class="quotes">
+    <figure class="quote reveal"><blockquote>"He took my body. He took my LP. He took my will to queue."</blockquote><figcaption>Enemy Lee Sin, retired</figcaption></figure>
+    <figure class="quote reveal"><blockquote>"I pinged him 47 times. He ignored all 47. We won. I'm confused."</blockquote><figcaption>His support</figcaption></figure>
+    <figure class="quote reveal"><blockquote>"please stop ganking me i have a family"</blockquote><figcaption>Enemy mid laner, in all chat</figcaption></figure>
+    <figure class="quote reveal"><blockquote>"I don't play jungle anymore. I don't play anything anymore."</blockquote><figcaption>Former Graves main</figcaption></figure>
+    <figure class="quote reveal"><blockquote>"lowkey kinda goated ngl"</blockquote><figcaption>foggs, about foggs</figcaption></figure>
+    <figure class="quote reveal"><blockquote>"Yeah he's alright I guess."</blockquote><figcaption>His mom, reluctantly</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ FINALE ============ -->
+<section class="finale" id="finale">
+  <div class="finale__bg" style="background-image:url(img/ruined.jpg)"></div>
+  <div class="finale__content reveal">
+    <img class="finale__sword" src="img/sword.jpg" alt="" aria-hidden="true">
+    <h3 class="finale__title">So here's the deal.</h3>
+    <p>You can dodge. You can first-time Ivern out of spite. Or you can lock in, sit back, and let <b class="hl">the ultimate Viego player</b> take the wheel(chair).</p>
+    <div class="finale__btns">
+      <button class="btn btn--accept" id="lockin">LOCK IN 🔒</button>
+      <button class="btn btn--decline runaway" id="dodge">Dodge (coward)</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p><b>the ultimate viego player</b> · © 2026 foggs</p>
+  <p class="small">Not endorsed by Riot Games. Not endorsed by anyone, really. Viego and League of Legends are © Riot Games, Inc. Stats from foggs's account, names blurred to protect the carried.</p>
+</footer>
+
+<div class="gg" id="gg" aria-hidden="true"><span>GG EZ</span><small>foggs has locked in. Your LP is safe now.</small></div>
+<div class="flash" id="flash" aria-hidden="true"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
